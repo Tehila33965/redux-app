@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { toggleLanguage, setFontSize, resetSettings } from "./settingsSlice";
 
 function Settings() {
-    const [language, setLanguage] = useState("hebrew");
-    const [fontSize, setFontSize] = useState(16);
+    const language = useSelector((state) => state.settings.language);
+    const fontSize = useSelector((state) => state.settings.fontSize);
+    const dispatch = useDispatch();
 
     return (
         <div style={{ fontSize: `${fontSize}px` }}>
             <h2>{language === "hebrew" ? "הגדרות" : "Settings"}</h2>
-            <button onClick={() => setLanguage(language === "hebrew" ? "english" : "hebrew")}>
+            <button onClick={() => dispatch(toggleLanguage())}>
                 {language === "hebrew" ? "שנה לשפה אנגלית" : "Switch to Hebrew"}
             </button>
 
@@ -21,9 +23,13 @@ function Settings() {
                     min="10"
                     max="30"
                     value={fontSize}
-                    onChange={(e) => setFontSize(Number(e.target.value))}
+                    onChange={(e) => dispatch(setFontSize(Number(e.target.value)))}
                 />
             </div>
+
+            <button onClick={() => dispatch(resetSettings())}>
+                {language === "hebrew" ? "איפוס" : "Reset"}
+            </button>
         </div>
     )
 }
